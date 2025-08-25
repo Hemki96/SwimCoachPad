@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="22757" systemVersion="24.0.0" minimumToolsVersion="Automatic" sourceLanguage="Swift" usedWithSwiftData="YES" userDefinedModelVersionIdentifier="">
+    <entity name="AthleteEntity" representedClassName="AthleteEntity" syncable="YES" codeGenerationType="class">
+        <attribute name="code" optional="NO" attributeType="String"/>
+        <attribute name="id" optional="NO" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="laneGroup" optional="YES" attributeType="String"/>
+        <attribute name="name" optional="NO" attributeType="String"/>
+        <attribute name="notes" optional="YES" attributeType="String"/>
+        <attribute name="year" optional="YES" attributeType="Integer 32" defaultValue="0" usesScalarValueType="YES"/>
+        <relationship name="athleteReps" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="AthleteRepEntity" inverseName="athlete" inverseEntity="AthleteRepEntity"/>
+        <relationship name="races" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="RaceEntity" inverseName="athlete" inverseEntity="RaceEntity"/>
+    </entity>
+    <entity name="AthleteRepEntity" representedClassName="AthleteRepEntity" syncable="YES" codeGenerationType="class">
+        <attribute name="id" optional="NO" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="splitsMs" optional="YES" attributeType="Binary" allowsExternalBinaryDataStorage="NO"/>
+        <attribute name="timeMs" optional="NO" attributeType="Integer 32" defaultValue="0" usesScalarValueType="YES"/>
+        <relationship name="athlete" optional="NO" maxCount="1" deletionRule="Nullify" destinationEntity="AthleteEntity" inverseName="athleteReps" inverseEntity="AthleteEntity"/>
+        <relationship name="repResult" optional="NO" maxCount="1" deletionRule="Nullify" destinationEntity="RepResultEntity" inverseName="athleteReps" inverseEntity="RepResultEntity"/>
+    </entity>
+    <entity name="MeetEntity" representedClassName="MeetEntity" syncable="YES" codeGenerationType="class">
+        <attribute name="date" optional="NO" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="id" optional="NO" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="location" optional="YES" attributeType="String"/>
+        <attribute name="name" optional="NO" attributeType="String"/>
+        <attribute name="poolLength" optional="NO" attributeType="Integer 16" defaultValue="25" usesScalarValueType="YES"/>
+        <relationship name="races" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="RaceEntity" inverseName="meet" inverseEntity="RaceEntity"/>
+    </entity>
+    <entity name="RaceEntity" representedClassName="RaceEntity" syncable="YES" codeGenerationType="class">
+        <attribute name="event" optional="NO" attributeType="String"/>
+        <attribute name="finishAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="heat" optional="YES" attributeType="Integer 16" defaultValue="0" usesScalarValueType="YES"/>
+        <attribute name="id" optional="NO" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="lane" optional="YES" attributeType="Integer 16" defaultValue="0" usesScalarValueType="YES"/>
+        <attribute name="splitsMs" optional="YES" attributeType="Binary" allowsExternalBinaryDataStorage="NO"/>
+        <attribute name="startAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <relationship name="athlete" optional="NO" maxCount="1" deletionRule="Nullify" destinationEntity="AthleteEntity" inverseName="races" inverseEntity="AthleteEntity"/>
+        <relationship name="meet" optional="NO" maxCount="1" deletionRule="Nullify" destinationEntity="MeetEntity" inverseName="races" inverseEntity="MeetEntity"/>
+    </entity>
+    <entity name="RepResultEntity" representedClassName="RepResultEntity" syncable="YES" codeGenerationType="class">
+        <attribute name="durationMs" optional="NO" attributeType="Integer 32" defaultValue="0" usesScalarValueType="YES"/>
+        <attribute name="endAt" optional="NO" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="id" optional="NO" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="repIndex" optional="NO" attributeType="Integer 16" defaultValue="0" usesScalarValueType="YES"/>
+        <attribute name="startAt" optional="NO" attributeType="Date" usesScalarValueType="NO"/>
+        <relationship name="athleteReps" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="AthleteRepEntity" inverseName="repResult" inverseEntity="AthleteRepEntity"/>
+        <relationship name="series" optional="NO" maxCount="1" deletionRule="Nullify" destinationEntity="SeriesEntity" inverseName="repResults" inverseEntity="SeriesEntity"/>
+    </entity>
+    <entity name="SeriesEntity" representedClassName="SeriesEntity" syncable="YES" codeGenerationType="class">
+        <attribute name="groupId" optional="YES" attributeType="String"/>
+        <attribute name="id" optional="NO" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="intervalSec" optional="NO" attributeType="Integer 32" defaultValue="0" usesScalarValueType="YES"/>
+        <attribute name="label" optional="NO" attributeType="String"/>
+        <attribute name="order" optional="NO" attributeType="Integer 16" defaultValue="0" usesScalarValueType="YES"/>
+        <attribute name="repeats" optional="NO" attributeType="Integer 16" defaultValue="1" usesScalarValueType="YES"/>
+        <attribute name="restSec" optional="YES" attributeType="Integer 32" defaultValue="0" usesScalarValueType="YES"/>
+        <attribute name="targetPaceSec" optional="YES" attributeType="Integer 32" defaultValue="0" usesScalarValueType="YES"/>
+        <relationship name="repResults" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="RepResultEntity" inverseName="series" inverseEntity="RepResultEntity"/>
+        <relationship name="session" optional="NO" maxCount="1" deletionRule="Nullify" destinationEntity="SessionEntity" inverseName="series" inverseEntity="SessionEntity"/>
+    </entity>
+    <entity name="SessionEntity" representedClassName="SessionEntity" syncable="YES" codeGenerationType="class">
+        <attribute name="date" optional="NO" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="id" optional="NO" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="location" optional="YES" attributeType="String"/>
+        <attribute name="notes" optional="YES" attributeType="String"/>
+        <attribute name="poolLength" optional="NO" attributeType="Integer 16" defaultValue="25" usesScalarValueType="YES"/>
+        <relationship name="series" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="SeriesEntity" inverseName="session" inverseEntity="SeriesEntity"/>
+    </entity>
+</model>
